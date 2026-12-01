@@ -31,6 +31,9 @@ const VND_PER_USD = 26_000;
 const DEFAULT_CONTEXT = 128_000;
 const DEFAULT_MAX_TOKENS = 32_768;
 
+/** Skip the ~270 KB catalog download when it was fetched recently. */
+const CATALOG_TTL_MS = 15 * 60 * 1000;
+
 /** Catalog entries that are not chat models, so they stay out of the picker. */
 const NON_CHAT =
 	/(embedding|embed-|tts|whisper|speech|transcribe|rerank|moderation|dall-e|-image|image-|nano-banana|veo\d|sora|kling|flux|midjourney)/i;
@@ -188,6 +191,8 @@ export default function (pi: ExtensionAPI) {
 			const stored = context.stored?.models as ProviderModelConfig[] | undefined;
 			if (stored?.length) live = stored;
 			if (!context.allowNetwork || context.signal.aborted) return live ?? baseline;
+			const checkedAt = context.stored?.checkedAt;
+			if (!context.force && checkedAt && Date.now() - checkedAt < CATALOG_TTL_MS) return live ?? baseline;
 			try {
 				const fetched = await fetchCatalog(context);
 				if (context.signal.aborted) return live ?? baseline;
