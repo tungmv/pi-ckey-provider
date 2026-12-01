@@ -1,0 +1,27 @@
+{
+  "name": "pi-ckey-provider",
+  "version": "0.1.0",
+  "description": "pi extension that adds CKey (ckey.vn) as a model provider: a Vietnamese OpenAI-compatible gateway with 600+ models, including free tiers.",
+  "keywords": [
+    "pi",
+    "pi-package",
+    "pi-extension",
+    "ckey",
+    "ckey.vn",
+    "xah",
+    "provider",
+    "deepseek",
+    "claude",
+    "qwen",
+    "glm"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./index.ts"]
+  }
+}
