@@ -17,11 +17,18 @@
   ],
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tungmv/pi-ckey-provider.git"
+  },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",
     "@earendil-works/pi-coding-agent": "*"
   },
   "pi": {
     "extensions": ["./index.ts"]
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json"
   }
 }
